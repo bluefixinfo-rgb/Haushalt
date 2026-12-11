@@ -497,7 +497,8 @@ async function load() {
         savingsTarget: (parsed.savingsTarget !== undefined ? parsed.savingsTarget : 10000),
         fixed: parsed.fixed || [],
         profile: parsed.profile || { name: '' },
-        savingsBase: parsed.savingsBase
+        savingsBase: parsed.savingsBase,
+        checks: parsed.checks
       };
       // Migration: falls noch keine globale Fixkosten-Vorlage existiert,
       // aber ein Monat bereits Fixkosten enthält, diese als Vorlage übernehmen.
@@ -575,7 +576,8 @@ function importBackup(event) {
         savingsTarget: parsed.savingsTarget !== undefined ? parsed.savingsTarget : 10000,
         fixed: parsed.fixed || [],
         profile: parsed.profile || { name: '' },
-        savingsBase: parsed.savingsBase
+        savingsBase: parsed.savingsBase,
+        checks: parsed.checks
       };
       fixBase();
       scheduleSave();
@@ -602,12 +604,11 @@ function monthRemaining(key) {
   if (!m || !(num(m.income) || num(m.savingsGoal) || m.variable.length || (m.extraIncome||[]).length)) return 0;
   const income = num(m.income);
   const extra = sum(m.extraIncome || []);
-  return income + extra - sum(state.fixed) - sum(m.variable) - (num(m.savingsGoal));
+  return income + extra - fixSum(key) - varSum(m) - (num(m.savingsGoal));
 }
 
 function yearStats(year) {
   let months = 0, income = 0, expenses = 0, saved = 0, remaining = 0;
-  const fixedTotal = sum(state.fixed);
   for (const key in state.months) {
     if (!key.startsWith(String(year))) continue;
     const m = state.months[key];
@@ -616,7 +617,7 @@ function yearStats(year) {
     if (!hasData) continue;
     months++;
     income += (num(m.income)) + extra;
-    expenses += fixedTotal + sum(m.variable);
+    expenses += fixSum(key) + varSum(m);
     saved += num(m.savingsGoal);
     remaining += monthRemaining(key);
   }
@@ -637,7 +638,7 @@ function escapeHtml(s) {
 function renderItemRows(items, kind) {
   return items.map(it => `
     <div class="item-row">
-      <button class="item-check ${String(it.desc).includes('✅') ? 'on' : ''}" onclick="toggleDone('${kind}','${it.id}')" aria-label="Bezahlt">✓</button>
+      ${kind === 'extraIncome' ? '' : `<button class="item-check ${isDone(kind,it) ? 'on' : ''}" onclick="toggleDone('${kind}','${it.id}')" aria-label="Bezahlt">✓</button>`}
       <input class="item-desc" placeholder="Bezeichnung" value="${escapeHtml(it.desc)}"
         oninput="updateItem('${kind}','${it.id}','desc', this.value)">
       <input class="item-amount" type="text" inputmode="decimal" placeholder="0,00" value="${it.amount === 0 ? '' : it.amount}"
@@ -698,8 +699,8 @@ function render() {
   }
 
   const m = getMonth(currentKey);
-  const fixedTotal = sum(state.fixed);
-  const variableTotal = sum(m.variable);
+  const fixedTotal = fixSum(currentKey);
+  const variableTotal = varSum(m);
   const extraTotal = sum(m.extraIncome);
   const income = num(m.income);
   const totalIncome = income + extraTotal;
@@ -770,6 +771,7 @@ function render() {
       </div>
       ${renderItemRows(state.fixed, 'fixed')}
       <button class="add-row" onclick="addItem('fixed')">+ Fixkosten hinzufügen</button>
+      <button class="add-row" style="float:right" onclick="checkAll('fixed')">✓ Alle abhaken</button>
     </div>
 
     <div class="glass section" id="ausgaben">
@@ -780,6 +782,7 @@ function render() {
       <input class="search" placeholder="Ausgabe suchen" oninput="searchItems(this.value)">
       ${renderItemRows(m.variable, 'variable')}
       <button class="add-row" onclick="addItem('variable')">+ Ausgabe hinzufügen</button>
+      <button class="add-row" style="float:right" onclick="checkAll('variable')">✓ Alle abhaken</button>
     </div>
 
     <div class="glass section" id="sparen">
@@ -863,8 +866,8 @@ function resetMonth() {
 // Refresh dynamic parts without full re-render, so typing doesn't lose focus
 function refreshLive() {
   const m = getMonth(currentKey);
-  const fixedTotal = sum(state.fixed);
-  const variableTotal = sum(m.variable);
+  const fixedTotal = fixSum(currentKey);
+  const variableTotal = varSum(m);
   const extraTotal = sum(m.extraIncome);
   const income = num(m.income);
   const totalIncome = income + extraTotal;
@@ -905,7 +908,32 @@ function refreshLive() {
   if (targetLabel) targetLabel.textContent = target > 0 ? Math.round(targetPct) + '% erreicht' : 'Kein Ziel gesetzt';
 }
 
-function fixBase() {}
+// Einmalig: grünes ✅ wird zum blauen Haken
+function fixBase() {
+  if (state.checks || !Object.keys(state.months).length) return;
+  const clean = it => {
+    const had = String(it.desc).includes('✅');
+    it.desc = String(it.desc).replace(/\s*✅/g,'').trim();
+    return had;
+  };
+  state.fixed.forEach(f => f.done = clean(f));
+  for (const m of Object.values(state.months)) {
+    (m.variable || []).forEach(it => it.done = clean(it));
+    (m.extraIncome || []).forEach(clean);
+    m.paid = {};
+    state.fixed.forEach(f => m.paid[f.id] = f.done);
+  }
+  state.checks = true;
+}
+function fixSum(key) { const p = state.months[key]?.paid || {}; return sum(state.fixed.filter(f => p[f.id])); }
+function varSum(m) { return sum(m.variable.filter(x => x.done)); }
+function isDone(kind, it) { return kind === 'fixed' ? !!getMonth(currentKey).paid?.[it.id] : !!it.done; }
+function checkAll(kind) {
+  const m = getMonth(currentKey);
+  if (kind === 'fixed') { m.paid = {}; state.fixed.forEach(f => m.paid[f.id] = true); }
+  else m.variable.forEach(x => x.done = true);
+  scheduleSave(); render();
+}
 function updateSaved(v) {
   state.savingsBase = 0;
   state.savingsBase = round(num(v) - totalSavings());
@@ -913,13 +941,13 @@ function updateSaved(v) {
 }
 function breakdown() {
   const m = getMonth(currentKey);
-  return [['Lohn', num(m.income)], ['+ Extra', sum(m.extraIncome)], ['− Fixkosten', sum(state.fixed)],
-    ['− Ausgaben', sum(m.variable)], ['− Sparen', num(m.savingsGoal)]]
+  return [['Lohn', num(m.income)], ['+ Extra', sum(m.extraIncome)], ['− Fixkosten', fixSum(currentKey)],
+    ['− Ausgaben', varSum(m)], ['− Sparen', num(m.savingsGoal)]]
     .map(r => `<div class="brk"><span>${r[0]}</span><b>${fmt(r[1])}</b></div>`).join('');
 }
 function toggleDone(kind, id) {
-  const it = getArray(kind).find(x => x.id === id);
-  it.desc = it.desc.includes('✅') ? it.desc.replace(/\s*✅/g,'') : (it.desc + ' ✅').trim();
+  if (kind === 'fixed') { const m = getMonth(currentKey); m.paid = m.paid || {}; m.paid[id] = !m.paid[id]; }
+  else { const it = getArray(kind).find(x => x.id === id); it.done = !it.done; }
   scheduleSave(); render();
 }
 function searchItems(q) {
