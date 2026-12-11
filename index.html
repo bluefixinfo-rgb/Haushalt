@@ -448,9 +448,6 @@ function openMenu() {
   overlay.onclick = (e) => { if (e.target.id === 'menu-overlay') closeMenu(); };
   overlay.innerHTML = `
     <div class="glass menu-panel">
-      <div class="menu-item" style="justify-content:space-between"><span>Sparkonto</span>
-        <input id="saldo" class="amount-input" style="width:130px" inputmode="decimal" value="${totalSavings().toFixed(2)}" oninput="updateSaved(this.value)" aria-label="Sparkonto Stand"></div>
-      <div class="menu-divider"></div>
       <button class="menu-item" onclick="changeName()">✏️ Namen ändern</button>
       <div class="menu-divider"></div>
       <button class="menu-item" onclick="closeMenu(); exportBackup();">⭳ Backup exportieren</button>
@@ -595,9 +592,18 @@ function num(v) { return parseFloat(String(v ?? '').replace(/['’\s]/g,'').repl
 function round(n) { return Math.round(n*100)/100; }
 function sum(items) { return items.reduce((a,b) => a + Math.round(num(b.amount)*100), 0) / 100; }
 function totalSavings() {
-  let t = num(state.savingsBase);
-  for (const k in state.months) t += (num(state.months[k].savingsGoal));
-  return round(t);
+  const k = Object.keys(state.months).filter(k => k <= currentKey && String(state.months[k].saldo ?? '') !== '').sort().pop();
+  if (!k) return 0;
+  const m = state.months[k];
+  return round(num(m.saldo) + (m.moved ? 0 : num(m.savingsGoal)));
+}
+function updateMonth(field, v) { getMonth(currentKey)[field] = v; scheduleSave(); refreshLive(); }
+// bisherigen Sparkontostand einmalig in den November übernehmen
+function initSaldo() {
+  const nov = state.months['2026-11'];
+  if (!nov || nov.saldo !== undefined || state.savingsBase === undefined) return;
+  nov.saldo = Object.values(state.months).reduce((t, m) => t + num(m.savingsGoal), num(state.savingsBase)).toFixed(2);
+  nov.moved = true;
 }
 function monthRemaining(key) {
   const m = state.months[key];
@@ -786,37 +792,25 @@ function render() {
     </div>
 
     <div class="glass section" id="sparen">
-      <div class="section-head"><h2><span class="dot green"></span>Sparen</h2></div>
-      <div class="income-row">
-        <label>Diesen Monat sparen</label>
-        <input class="amount-input" type="text" inputmode="decimal" placeholder="0,00"
-          value="${savingsGoal === 0 ? '' : savingsGoal}" oninput="updateSavingsGoal(this.value)">
-      </div>
-      <div class="glass savings-box">
-        <div class="savings-row"><span class="k">Gespart in ${monthNames[d.getMonth()]}</span><span class="v">${fmt(savingsGoal)}</span></div>
-
-        <div class="target-wrap">
-          <div class="target-input-row">
-            <label>Sparziel gesamt</label>
-            <input class="amount-input" type="text" inputmode="decimal" placeholder="0,00"
-              value="${target === 0 ? '' : target}" oninput="updateTarget(this.value)">
-          </div>
-          <div class="target-bar-track">
-            <div class="target-bar-fill" style="width:${targetPct}%"></div>
-          </div>
-          <div class="target-pct">${target > 0 ? Math.round(targetPct) + '% erreicht' : 'Kein Ziel gesetzt'}</div>
-        </div>
+      <div class="section-head"><h2><span class="dot green"></span>Sparkonto ${monthNames[d.getMonth()]}</h2></div>
+      <div class="income-row"><label>Aktueller Stand</label>
+        <input class="amount-input" inputmode="decimal" placeholder="eingeben" value="${m.saldo ?? ''}" oninput="updateMonth('saldo', this.value)"></div>
+      <div class="income-row"><label>Jetzt drauf tun</label>
+        <input class="amount-input" inputmode="decimal" placeholder="0.00" value="${savingsGoal || ''}" oninput="updateSavingsGoal(this.value)"></div>
+      <div class="income-row"><label>Schon überwiesen (im Stand enthalten)</label>
+        <button class="item-check ${m.moved ? 'on' : ''}" onclick="updateMonth('moved', ${!m.moved}); render()" aria-label="Schon überwiesen">✓</button></div>
+      <div class="savings-total"><span class="k">Danach auf dem Sparkonto</span><span class="v" id="nachher">${fmt(savedTotal)}</span></div>
+      <div class="target-wrap">
+        <div class="target-input-row"><label>Sparziel gesamt</label>
+          <input class="amount-input" inputmode="decimal" value="${target || ''}" oninput="updateTarget(this.value)"></div>
+        <div class="target-bar-track"><div class="target-bar-fill" style="width:${targetPct}%"></div></div>
+        <div class="target-pct">${target > 0 ? Math.round(targetPct) + '% erreicht' : 'Kein Ziel gesetzt'}</div>
       </div>
     </div>
 
     <div class="glass section">
       <div class="section-head"><h2><span class="dot cyan"></span>Verlauf · letzte 6 Monate</h2></div>
       ${renderChart()}
-    </div>
-
-    <div class="glass section">
-      <div class="section-head"><h2><span class="dot green"></span>Jahresübersicht ${d.getFullYear()}</h2></div>
-      ${renderYearStats(d.getFullYear())}
     </div>
 
     <div class="glass section">
@@ -897,8 +891,8 @@ function refreshLive() {
   if (savingsRows[0]) savingsRows[0].textContent = fmt(savingsGoal);
   const savedTotal = totalSavings();
   document.getElementById('brk').innerHTML = breakdown();
-  const saldo = document.getElementById('saldo');
-  if (saldo && document.activeElement !== saldo) saldo.value = savedTotal.toFixed(2);
+  const nachher = document.getElementById('nachher');
+  if (nachher) nachher.textContent = fmt(savedTotal);
 
   const target = num(state.savingsTarget);
   const targetPct = target > 0 ? Math.min(100, (savedTotal / target) * 100) : 0;
@@ -910,6 +904,7 @@ function refreshLive() {
 
 // Einmalig: grünes ✅ wird zum blauen Haken
 function fixBase() {
+  initSaldo();
   if (state.checks || !Object.keys(state.months).length) return;
   const clean = it => {
     const had = String(it.desc).includes('✅');
