@@ -1,0 +1,526 @@
+{
+  "months": {
+    "2026-09": {
+      "income": 0,
+      "variable": [],
+      "extraIncome": [],
+      "savingsGoal": 0
+    },
+    "2026-10": {
+      "income": "4753.70",
+      "variable": [
+        {
+          "id": "h7whux1",
+          "desc": "Klarna ✅",
+          "amount": "371.38"
+        },
+        {
+          "id": "bq8ahv3",
+          "desc": "Frisur ",
+          "amount": "40"
+        },
+        {
+          "id": "kl5m2r0",
+          "desc": "Ladebuchse Ipad Air 1",
+          "amount": "13.33"
+        },
+        {
+          "id": "vjtqh5u",
+          "desc": "✅",
+          "amount": "57.78"
+        },
+        {
+          "id": "p8i3x7g",
+          "desc": "Coop",
+          "amount": "4.95"
+        },
+        {
+          "id": "yr7n6bv",
+          "desc": "Securitas",
+          "amount": "2.95"
+        },
+        {
+          "id": "azwxg29",
+          "desc": "Securitas",
+          "amount": "24.25"
+        },
+        {
+          "id": "rdz95nc",
+          "desc": "Securitas",
+          "amount": "29.50"
+        },
+        {
+          "id": "bucthjj",
+          "desc": "Dm Fabienne",
+          "amount": "17"
+        },
+        {
+          "id": "osm6qmj",
+          "desc": "Fussball",
+          "amount": "5"
+        },
+        {
+          "id": "xj8cezp",
+          "desc": "Aylin ",
+          "amount": "14"
+        },
+        {
+          "id": "zbt3k6l",
+          "desc": "Essen Swisscom ",
+          "amount": "18.50"
+        },
+        {
+          "id": "95ulah7",
+          "desc": "Nevio",
+          "amount": "49"
+        },
+        {
+          "id": "l92psos",
+          "desc": "Ski",
+          "amount": "120.70"
+        },
+        {
+          "id": "tcipgk0",
+          "desc": "Cool",
+          "amount": "8.95"
+        },
+        {
+          "id": "a1pohsv",
+          "desc": "MC",
+          "amount": "18.70"
+        },
+        {
+          "id": "3kyjvo6",
+          "desc": "Klarna",
+          "amount": "7.17"
+        },
+        {
+          "id": "b8l5ynd",
+          "desc": "Avec Securitas",
+          "amount": "14.20"
+        },
+        {
+          "id": "0ll3xt3",
+          "desc": "Bs ",
+          "amount": "1"
+        },
+        {
+          "id": "nsj6p35",
+          "desc": "Migrolinon",
+          "amount": "9.35"
+        },
+        {
+          "id": "y5z9r92",
+          "desc": "Migro",
+          "amount": "3.95"
+        },
+        {
+          "id": "f42crjt",
+          "desc": "Old Town ",
+          "amount": "19.95"
+        },
+        {
+          "id": "2vp0xki",
+          "desc": "Mc ",
+          "amount": "38.90"
+        },
+        {
+          "id": "uks8dz2",
+          "desc": "Mc",
+          "amount": "2.50"
+        },
+        {
+          "id": "xuduzcg",
+          "desc": "Apple ",
+          "amount": "14"
+        },
+        {
+          "id": "i0x9vu0",
+          "desc": "Sonst",
+          "amount": "20.66"
+        },
+        {
+          "id": "0bjvctm",
+          "desc": "Migrolino",
+          "amount": "2.30"
+        },
+        {
+          "id": "cexj29q",
+          "desc": "Mc ",
+          "amount": "9.90"
+        },
+        {
+          "id": "07mm16t",
+          "desc": "Securitas",
+          "amount": "9.7"
+        },
+        {
+          "id": "oy3ptoi",
+          "desc": "Pitbull ",
+          "amount": "82.7"
+        },
+        {
+          "id": "3t628i7",
+          "desc": "Frisur",
+          "amount": "40"
+        },
+        {
+          "id": "8iu3dw8",
+          "desc": "Ali",
+          "amount": "6.75"
+        },
+        {
+          "id": "y8kp3jr",
+          "desc": "Advenskalender ",
+          "amount": "80.50"
+        },
+        {
+          "id": "yd7rly9",
+          "desc": "✅",
+          "amount": "4.05"
+        },
+        {
+          "id": "88qx85l",
+          "desc": "✅",
+          "amount": "5.20"
+        },
+        {
+          "id": "8cwqaq0",
+          "desc": "44.94",
+          "amount": "44.94"
+        },
+        {
+          "id": "t6ovhy8",
+          "desc": "❌",
+          "amount": "979.71"
+        }
+      ],
+      "savingsGoal": "0",
+      "extraIncome": [
+        {
+          "id": "r0x8a9q",
+          "desc": "Revolut ",
+          "amount": "200.03"
+        },
+        {
+          "id": "qmleha3",
+          "desc": "Mama ❤️",
+          "amount": "227.50"
+        },
+        {
+          "id": "dqj1h38",
+          "desc": "✅",
+          "amount": "70.40"
+        },
+        {
+          "id": "fvftgs0",
+          "desc": "✅",
+          "amount": "256.73"
+        },
+        {
+          "id": "ozkq96f",
+          "desc": "✅",
+          "amount": "9.03"
+        },
+        {
+          "id": "h9c2dr7",
+          "desc": "✅",
+          "amount": "20.14"
+        },
+        {
+          "id": "hhwjjpy",
+          "desc": "✅",
+          "amount": ".14"
+        }
+      ]
+    },
+    "2026-11": {
+      "income": "2910.50",
+      "variable": [
+        {
+          "id": "klnn145",
+          "desc": "GYM Neunkirch ✅",
+          "amount": "227.5"
+        },
+        {
+          "id": "wqpesc4",
+          "desc": "Securitas Schuhe ✅",
+          "amount": "192.64"
+        },
+        {
+          "id": "pqjfluf",
+          "desc": "Temu - Aliesxpress ✅",
+          "amount": "194.02"
+        },
+        {
+          "id": "0v5u4bc",
+          "desc": "Schatzi Pille ✅",
+          "amount": "25.9"
+        },
+        {
+          "id": "g9v6oae",
+          "desc": "Elusa ✅",
+          "amount": "74.98"
+        },
+        {
+          "id": "01ph5w1",
+          "desc": "Migros ✅",
+          "amount": "9.50"
+        },
+        {
+          "id": "aoibd5n",
+          "desc": "Old Town ✅",
+          "amount": "34.90"
+        },
+        {
+          "id": "5qiptp2",
+          "desc": "Mc ✅",
+          "amount": "22.80"
+        },
+        {
+          "id": "cr2noyc",
+          "desc": "Uber ✅",
+          "amount": "7.20"
+        },
+        {
+          "id": "g1zhym0",
+          "desc": "✅",
+          "amount": "4.32"
+        },
+        {
+          "id": "sqiui0l",
+          "desc": "Passage Securitas ✅",
+          "amount": "4.80"
+        },
+        {
+          "id": "3v6k34s",
+          "desc": "Passage Securitas ✅",
+          "amount": "15.40"
+        },
+        {
+          "id": "uujan0d",
+          "desc": "Passage Securitas ✅",
+          "amount": "2.40"
+        },
+        {
+          "id": "m0xijfm",
+          "desc": "Jugi ✅",
+          "amount": "9.75"
+        },
+        {
+          "id": "3vxxioc",
+          "desc": "Antonio 25.11.2026 ✅",
+          "amount": "36"
+        },
+        {
+          "id": "bz7mf3u",
+          "desc": "Amazon ✅",
+          "amount": "21.56"
+        },
+        {
+          "id": "mgnbj1p",
+          "desc": "Passage Securitas ✅",
+          "amount": "3.20"
+        },
+        {
+          "id": "59gdm5c",
+          "desc": "Tiktok ✅",
+          "amount": "4.50"
+        },
+        {
+          "id": "mvnnrfu",
+          "desc": "Korrigieren ✅",
+          "amount": "1.09"
+        },
+        {
+          "id": "wyxgacc",
+          "desc": "Strafregister ✅",
+          "amount": "17"
+        },
+        {
+          "id": "eogckxz",
+          "desc": "Kostenvoranschlag ✅",
+          "amount": "150"
+        },
+        {
+          "id": "2k2in8n",
+          "desc": "Pizza ✅",
+          "amount": "22"
+        },
+        {
+          "id": "dqvo3iy",
+          "desc": "Schaffhausen ✅",
+          "amount": "82.87"
+        },
+        {
+          "id": "hd2rvd3",
+          "desc": "Zauber Karten ✅",
+          "amount": "20"
+        },
+        {
+          "id": "iwlzlw5",
+          "desc": "Mc ✅",
+          "amount": "20.30"
+        },
+        {
+          "id": "pa5tk6l",
+          "desc": "Schaffhausen ✅",
+          "amount": "5"
+        },
+        {
+          "id": "tv4sxrm",
+          "desc": "Bilett ✅",
+          "amount": "2.70"
+        },
+        {
+          "id": "sg04tpc",
+          "desc": "Unnötig ✅",
+          "amount": "16.50"
+        },
+        {
+          "id": "bsh31px",
+          "desc": "Schatzi ✅",
+          "amount": "3.55"
+        },
+        {
+          "id": "zyh0p2b",
+          "desc": "Mc ✅",
+          "amount": "5"
+        },
+        {
+          "id": "3f29d4u",
+          "desc": "Securitas ✅",
+          "amount": "7"
+        },
+        {
+          "id": "j6ywhcs",
+          "desc": "Mc ✅",
+          "amount": "9.75"
+        },
+        {
+          "id": "rgaxkr8",
+          "desc": "Migros ✅",
+          "amount": "6.20"
+        },
+        {
+          "id": "ml5z1h6",
+          "desc": "Appstore ✅",
+          "amount": "10"
+        },
+        {
+          "id": "c0396nq",
+          "desc": "ST.Gallen ✅",
+          "amount": "4.90"
+        },
+        {
+          "id": "q1d593y",
+          "desc": "Old Town ✅",
+          "amount": "9.90"
+        },
+        {
+          "id": "mwr0ycy",
+          "desc": "Eishalle ✅",
+          "amount": "1"
+        },
+        {
+          "id": "x1njl9z",
+          "desc": "8 Ball ✅",
+          "amount": "12"
+        },
+        {
+          "id": "vq9aerd",
+          "desc": "Kss ✅",
+          "amount": "10"
+        },
+        {
+          "id": "8qnw9pq",
+          "desc": "Änderung ✅",
+          "amount": "47.95"
+        },
+        {
+          "id": "9ko5nk0",
+          "desc": "Passage ✅",
+          "amount": "8.10"
+        }
+      ],
+      "extraIncome": [
+        {
+          "id": "ya6dzv7",
+          "desc": "Übrig von Oktober",
+          "amount": "44.94"
+        },
+        {
+          "id": "3agghkj",
+          "desc": "Thierry Schulden",
+          "amount": "95"
+        },
+        {
+          "id": "231xxhh",
+          "desc": "Antonio Schulde ",
+          "amount": "40"
+        },
+        {
+          "id": "i5rqs3d",
+          "desc": "Jerome",
+          "amount": "100"
+        },
+        {
+          "id": "876kq03",
+          "desc": "Sparkonto Ausgleich",
+          "amount": "2848.47"
+        },
+        {
+          "id": "545fxjv",
+          "desc": "Änderung ✅",
+          "amount": "50"
+        }
+      ],
+      "savingsGoal": "4086.00"
+    },
+    "2026-12": {
+      "income": "",
+      "variable": [],
+      "extraIncome": [],
+      "savingsGoal": 0
+    },
+    "2027-01": {
+      "income": 0,
+      "variable": [],
+      "extraIncome": [],
+      "savingsGoal": 0
+    },
+    "2026-08": {
+      "income": 0,
+      "variable": [],
+      "extraIncome": [],
+      "savingsGoal": 0
+    }
+  },
+  "savingsTarget": "10000",
+  "fixed": [
+    {
+      "id": "oi82wsc",
+      "desc": "GA SBB ✅",
+      "amount": "260"
+    },
+    {
+      "id": "3nzbdl7",
+      "desc": "Iphone 17 Pro Abo ✅",
+      "amount": "35.83"
+    },
+    {
+      "id": "q2u33j7",
+      "desc": "Apple GB Upgrade ",
+      "amount": "1"
+    },
+    {
+      "id": "uy28utv",
+      "desc": "Marco Und Fabienne ✅",
+      "amount": "300"
+    }
+  ],
+  "profile": {
+    "name": "Jerome"
+  },
+  "savingsBase": -320.21
+}
